@@ -35,6 +35,7 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 <main>
 <h1>سلم الرواتب</h1>
 <div class="seg" style="margin-bottom:14px;grid-template-columns:repeat(3,1fr)"><button id="tabSalary" type="button">سلم الرواتب</button><button id="tabOvertime" type="button">خارج الدوام</button><button id="tabHajj" type="button">مكافأة الحج</button></div>
+<button id="shareAppBtn" type="button" style="width:100%;margin-bottom:14px;background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700">مشاركة رابط البرنامج</button>
 <div id="overtimeView">
 <section class="card">
 <label>نوع السلم</label>
@@ -162,6 +163,7 @@ function printTable(title,rows){const date=new Intl.DateTimeFormat("ar-SA",{date
 $("overtimePrintBtn").onclick=()=>{const c=calc();printTable("مكافأة خارج الدوام",[["السلم",state.scale==="general"?"الموظفين العام":"بند الأجور"],[state.scale==="general"?"المرتبة":"الفئة",c.r[0]],["الدرجة",state.grade],["الراتب الأساسي",money(c.basic)],["عدد أيام التكليف",fmt(c.days)],["ساعات التكليف في اليوم",fmt(c.hours)],["إجمالي ساعات التكليف",fmt(c.totalHours)+" ساعة"],["أجر ساعة التكليف",money(c.hourly)],["مبلغ ساعات التكليف",money(c.assignment)],["بدل نقل أيام التكليف",money(c.transport)],["إجمالي مكافأة خارج الدوام",money(c.total),true]])};
 $("hajjPrintBtn").onclick=()=>{const h=calcHajj();printTable("مكافأة الحج 1447هـ",[["الراتب الأساسي",money(h.salary)],["بدل النقل الشهري",money(h.transport)],["عدد ساعات العمل",fmt(h.hours)+" ساعة"],["مقابل ساعات العمل",money(h.workAmount)],["بدل النقل المحتسب (20/30)",money(h.transportAmount)],["مبلغ إعاشة","500.00 ريال"],["إجمالي مكافأة الحج",money(h.total),true]])};
 $("salaryPrintBtn").onclick=()=>{const sal=calcSalary();printTable("سلم الرواتب",[["المرتبة",sal.r[0]],["الدرجة",state.salaryGrade],["الراتب الأساسي",money(sal.basic)],["بدل طبيعة عمل (10٪ من أول مربوط)",money(sal.nature)],["بدل النقل الشهري",money(sal.transport)],["الزيادة الملكية",money(sal.royal)],["الإجمالي قبل الحسميات",money(sal.gross)],["خصم التأمينات الاجتماعية (9٪ من الراتب الأساسي)","- "+money(sal.insurance)],["صافي الراتب",money(sal.total),true]])};
+$("shareAppBtn").onclick=async()=>{const url="https://bandar-9000.github.io/overtime-calculator/";const data={title:"سلم الرواتب",text:"برنامج سلم الرواتب وخارج الدوام ومكافأة الحج",url};if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==="AbortError")return}}try{await navigator.clipboard.writeText(url);alert("تم نسخ رابط البرنامج")}catch(e){prompt("انسخ رابط البرنامج",url)}};
 render();
 </script>
 </body>
