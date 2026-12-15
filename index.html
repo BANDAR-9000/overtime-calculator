@@ -26,7 +26,9 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 .warn{color:#92400e;background:#fef3c7;border:1px solid #f59e0b;padding:11px;border-radius:12px;margin-top:12px;line-height:1.7}
 .ok{color:#166534;background:#dcfce7;border:1px solid #22c55e;padding:11px;border-radius:12px;margin-top:12px}
 @media (prefers-color-scheme:dark){.warn{color:#fde68a;background:#3a2a08}.ok{color:#bbf7d0;background:#123524}}
-.copy{width:100%;margin-top:14px}.note{font-size:13px;color:var(--muted);line-height:1.8}
+.copy{width:100%;margin-top:14px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.actions .copy{margin-top:0}.printBtn{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+#printSheet{display:none}
+@media print{body{background:#fff;color:#000;padding:0}main{display:none!important}#printSheet{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;color:#000}#printSheet h1{font-size:24px;text-align:center;margin:0 0 6px}#printSheet .date{text-align:center;color:#444;margin-bottom:18px}#printSheet table{width:100%;border-collapse:collapse;font-size:16px}#printSheet th,#printSheet td{border:1px solid #999;padding:10px;text-align:right}#printSheet th{background:#e8f3ee;width:55%}#printSheet tr.total td,#printSheet tr.total th{font-weight:800;background:#dff2e8;font-size:18px}}.note{font-size:13px;color:var(--muted);line-height:1.8}
 </style>
 </head>
 <body>
@@ -65,7 +67,7 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 <div class="row"><span>بدل نقل أيام التكليف</span><strong id="transportPay"></strong></div>
 <div class="row"><span><strong>إجمالي مكافأة خارج الدوام</strong></span><span class="total" id="totalPay"></span></div>
 <div id="capBox"></div>
-<button class="copy" id="copyBtn" type="button">نسخ النتيجة</button>
+<div class="actions"><button class="copy" id="copyBtn" type="button">نسخ النتيجة</button><button class="printBtn" id="overtimePrintBtn" type="button">طباعة / PDF</button></div>
 <p class="note">طريقة الحساب: الراتب الأساسي ÷ 155 × إجمالي ساعات التكليف، مضافًا إليه بدل النقل الشهري ÷ 30 × أيام التكليف. يُحسب المبلغ كاملًا، والسقف اليومي تنبيه استرشادي فقط دون خصم. النتيجة استرشادية، والمرجع النهائي جهة العمل واللوائح المنظمة.</p>
 </section>
 </div>
@@ -88,7 +90,7 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 <div class="row"><span>بدل النقل المحتسب (20/30)</span><strong id="hajjTransportAmount"></strong></div>
 <div class="row"><span>مبلغ إعاشة</span><strong>500.00 ريال</strong></div>
 <div class="row"><span><strong>إجمالي مكافأة الحج</strong></span><span class="total" id="hajjTotal"></span></div>
-<button class="copy" id="hajjCopyBtn" type="button">نسخ النتيجة</button>
+<div class="actions"><button class="copy" id="hajjCopyBtn" type="button">نسخ النتيجة</button><button class="printBtn" id="hajjPrintBtn" type="button">طباعة / PDF</button></div>
 <button id="hajjClearBtn" type="button" style="width:100%;margin-top:10px;color:#dc2626">مسح البيانات</button>
 <p class="note">طريقة الحساب: (الراتب الأساسي × ساعات العمل ÷ 155) + الراتب الأساسي + (بدل النقل الشهري × 20 ÷ 30) + 500 ريال. هذه الحاسبة مبنية على المعادلة المتفق عليها سابقًا، وليست اعتمادًا نظاميًا أو مسيرًا رسميًا للصرف؛ تحقق من تعليمات جهة العمل قبل اعتماد الناتج.</p>
 </section>
@@ -115,11 +117,12 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 <div class="row"><span>الإجمالي قبل الحسميات</span><strong id="salaryGross"></strong></div>
 <div class="row"><span>خصم التأمينات الاجتماعية (9٪ من الراتب الأساسي)</span><strong id="insuranceAmount" style="color:#dc2626"></strong></div>
 <div class="row"><span><strong>صافي الراتب</strong></span><span class="total" id="salaryTotal"></span></div>
-<button class="copy" id="salaryCopyBtn" type="button">نسخ النتيجة</button>
+<div class="actions"><button class="copy" id="salaryCopyBtn" type="button">نسخ النتيجة</button><button class="printBtn" id="salaryPrintBtn" type="button">طباعة / PDF</button></div>
 <p class="note">بدل طبيعة العمل يُحسب بنسبة 10٪ من أول مربوط المرتبة (راتب الدرجة الأولى)، لا من راتب الدرجة الحالية. الإجمالي هنا مجموع الراتب الأساسي والبدلات والزيادة الملكية المفعّلة، وخصم التأمينات الاجتماعية بنسبة 9٪ من الراتب الأساسي عند تفعيله.</p>
 </section>
 </div>
 </main>
+<div id="printSheet"></div>
 <script>
 const general=[["المرتبة الأولى",3000,135,15,500],["المرتبة الثانية",3430,165,15,500],["المرتبة الثالثة",3945,190,15,500],["المرتبة الرابعة",4530,230,15,500],["المرتبة الخامسة",5240,265,15,500],["المرتبة السادسة",6065,305,15,700],["المرتبة السابعة",7010,365,15,700],["المرتبة الثامنة",8010,415,15,700],["المرتبة التاسعة",9275,470,15,700],["المرتبة العاشرة",10275,510,15,700],["المرتبة الحادية عشرة",11815,530,14,900],["المرتبة الثانية عشرة",13435,570,13,900],["المرتبة الثالثة عشرة",15180,605,12,900],["المرتبة الرابعة عشرة",17015,700,11,1200],["المرتبة الخامسة عشرة",20855,865,10,0]];
 const wages=[["الفئة (أ)",3000,125,15,500],["الفئة (ب)",3560,165,15,500],["الفئة (ج)",4280,205,15,500],["الفئة (د)",5150,245,15,500]];
@@ -155,6 +158,10 @@ ${state.scale==="general"?"المرتبة":"الفئة"}: ${c.r[0]}
 مبلغ ساعات التكليف: ${money(c.assignment)}
 بدل نقل أيام التكليف: ${money(c.transport)}
 إجمالي مكافأة خارج الدوام: ${money(c.total)}`;try{await navigator.clipboard.writeText(text)}catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}$("copyBtn").textContent="تم نسخ النتيجة";setTimeout(()=>$("copyBtn").textContent="نسخ النتيجة",1800)};
+function printTable(title,rows){const date=new Intl.DateTimeFormat("ar-SA",{dateStyle:"long"}).format(new Date());$("printSheet").innerHTML=`<h1>${title}</h1><div class="date">${date}</div><table><tbody>${rows.map(r=>`<tr${r[2]?' class="total"':''}><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>`;window.print()}
+$("overtimePrintBtn").onclick=()=>{const c=calc();printTable("مكافأة خارج الدوام",[["السلم",state.scale==="general"?"الموظفين العام":"بند الأجور"],[state.scale==="general"?"المرتبة":"الفئة",c.r[0]],["الدرجة",state.grade],["الراتب الأساسي",money(c.basic)],["عدد أيام التكليف",fmt(c.days)],["ساعات التكليف في اليوم",fmt(c.hours)],["إجمالي ساعات التكليف",fmt(c.totalHours)+" ساعة"],["أجر ساعة التكليف",money(c.hourly)],["مبلغ ساعات التكليف",money(c.assignment)],["بدل نقل أيام التكليف",money(c.transport)],["إجمالي مكافأة خارج الدوام",money(c.total),true]])};
+$("hajjPrintBtn").onclick=()=>{const h=calcHajj();printTable("مكافأة الحج 1447هـ",[["الراتب الأساسي",money(h.salary)],["بدل النقل الشهري",money(h.transport)],["عدد ساعات العمل",fmt(h.hours)+" ساعة"],["مقابل ساعات العمل",money(h.workAmount)],["بدل النقل المحتسب (20/30)",money(h.transportAmount)],["مبلغ إعاشة","500.00 ريال"],["إجمالي مكافأة الحج",money(h.total),true]])};
+$("salaryPrintBtn").onclick=()=>{const sal=calcSalary();printTable("سلم الرواتب",[["المرتبة",sal.r[0]],["الدرجة",state.salaryGrade],["الراتب الأساسي",money(sal.basic)],["بدل طبيعة عمل (10٪ من أول مربوط)",money(sal.nature)],["بدل النقل الشهري",money(sal.transport)],["الزيادة الملكية",money(sal.royal)],["الإجمالي قبل الحسميات",money(sal.gross)],["خصم التأمينات الاجتماعية (9٪ من الراتب الأساسي)","- "+money(sal.insurance)],["صافي الراتب",money(sal.total),true]])};
 render();
 </script>
 </body>
