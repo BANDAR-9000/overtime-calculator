@@ -68,6 +68,7 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 <div class="row"><span><strong>إجمالي مكافأة خارج الدوام</strong></span><span class="total" id="totalPay"></span></div>
 <div id="capBox"></div>
 <div class="actions"><button class="copy" id="copyBtn" type="button">نسخ النتيجة</button><button class="printBtn" id="overtimePrintBtn" type="button">طباعة / PDF</button></div>
+<button id="overtimeClearBtn" type="button" style="width:100%;margin-top:10px;color:#dc2626">مسح البيانات</button>
 <p class="note">طريقة الحساب: الراتب الأساسي ÷ 155 × إجمالي ساعات التكليف، مضافًا إليه بدل النقل الشهري ÷ 30 × أيام التكليف. يُحسب المبلغ كاملًا، والسقف اليومي تنبيه استرشادي فقط دون خصم. النتيجة استرشادية، والمرجع النهائي جهة العمل واللوائح المنظمة.</p>
 </section>
 </div>
@@ -118,6 +119,7 @@ button{font:inherit;cursor:pointer;padding:12px;border-radius:12px;border:1px so
 <div class="row"><span>خصم التأمينات الاجتماعية (9٪ من الراتب الأساسي)</span><strong id="insuranceAmount" style="color:#dc2626"></strong></div>
 <div class="row"><span><strong>صافي الراتب</strong></span><span class="total" id="salaryTotal"></span></div>
 <div class="actions"><button class="copy" id="salaryCopyBtn" type="button">نسخ النتيجة</button><button class="printBtn" id="salaryPrintBtn" type="button">طباعة / PDF</button></div>
+<button id="salaryClearBtn" type="button" style="width:100%;margin-top:10px;color:#dc2626">مسح البيانات</button>
 <p class="note">بدل طبيعة العمل يُحسب بنسبة 10٪ من أول مربوط المرتبة (راتب الدرجة الأولى)، لا من راتب الدرجة الحالية. الإجمالي هنا مجموع الراتب الأساسي والبدلات والزيادة الملكية المفعّلة، وخصم التأمينات الاجتماعية بنسبة 9٪ من الراتب الأساسي عند تفعيله.</p>
 </section>
 </div>
@@ -163,6 +165,7 @@ $("overtimePrintBtn").onclick=()=>{const c=calc();printTable("مكافأة خا�
 $("hajjPrintBtn").onclick=()=>{const h=calcHajj();printTable("مكافأة الحج 1447هـ",[["الراتب الأساسي",money(h.salary)],["بدل النقل الشهري",money(h.transport)],["عدد ساعات العمل",fmt(h.hours)+" ساعة"],["مقابل ساعات العمل",money(h.workAmount)],["بدل النقل المحتسب (20/30)",money(h.transportAmount)],["مبلغ إعاشة","500.00 ريال"],["إجمالي مكافأة الحج",money(h.total),true]])};
 $("salaryPrintBtn").onclick=()=>{const sal=calcSalary();printTable("سلم الرواتب",[["المرتبة",sal.r[0]],["الدرجة",state.salaryGrade],["الراتب الأساسي",money(sal.basic)],["بدل طبيعة عمل (10٪ من أول مربوط)",money(sal.nature)],["بدل النقل الشهري",money(sal.transport)],["الزيادة الملكية",money(sal.royal)],["الإجمالي قبل الحسميات",money(sal.gross)],["خصم التأمينات الاجتماعية (9٪ من الراتب الأساسي)","- "+money(sal.insurance)],["صافي الراتب",money(sal.total),true]])};
 $("shareAppBtn").onclick=async()=>{const url="https://bandar-9000.github.io/overtime-calculator/";const data={title:"سلم الرواتب",text:"برنامج سلم الرواتب وخارج الدوام ومكافأة الحج",url};if(navigator.share){try{await navigator.share(data);return}catch(e){if(e&&e.name==="AbortError")return}}try{await navigator.clipboard.writeText(url);alert("تم نسخ رابط البرنامج")}catch(e){prompt("انسخ رابط البرنامج",url)}};
+$("overtimeClearBtn").onclick=()=>update({scale:"general",generalRow:-1,wagesRow:-1,grade:0,days:"",hours:"",dayType:"normal",includeTransport:true,useManual:false,manualSalary:""});$("salaryClearBtn").onclick=()=>update({salaryRow:-1,salaryGrade:0,salaryIncludeTransport:true,includeNature:true,includeRoyal:true,royalAmount:"500",includeInsurance:true});
 render();
 </script>
 </body>
